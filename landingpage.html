@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Card for Malaysians 45–60 | Jason Wong, FINNO GROUP</title>
+<meta name="description" content="If you're between 45 and 60 and don't have a medical card — or haven't reviewed yours in years — your premium will never be lower than it is today. Get a personalised illustration from Jason Wong, Senior Partner at FINNO GROUP.">
+
+<style>
+:root{
+  --navy:#062B4E;
+  --navy-800:#0A3A66;
+  --blue:#0A5FA5;
+  --blue-100:#E7F0F8;
+  --accent:#B45309;
+  --accent-50:#FDF6EC;
+  --ink:#101B27;
+  --body:#3F5063;
+  --muted:#6B7C8E;
+  --line:#E3E9EF;
+  --bg:#FFFFFF;
+  --bg-alt:#F6F8FA;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --nav-h:66px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.62;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+
+h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-0.015em}
+h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.1;letter-spacing:-0.025em}
+h2{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,2rem)}
+.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-0.022em}
+p{margin-top:.7em}
+section{padding:clamp(64px,8vw,104px) 0}
+.alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);height:var(--nav-h);display:flex;align-items:center}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none}
+.logo b{font-family:var(--serif);font-size:1.16rem;color:var(--navy);letter-spacing:.01em;font-weight:600}
+.logo span{font-size:.665rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-block;background:var(--blue);color:#fff;font-family:var(--sans);font-size:1rem;font-weight:600;padding:15px 30px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;transition:background .16s ease,transform .16s ease;box-shadow:0 1px 2px rgba(6,43,78,.18)}
+.btn:hover{background:var(--navy-800);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-sm{padding:10px 20px;font-size:.92rem}
+.btn-lg{padding:18px 40px;font-size:1.08rem;width:auto}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+.btn-ghost:hover{background:var(--bg-alt);border-color:var(--blue);color:var(--navy)}
+.btn-block{display:block;width:100%;text-align:center}
+.under-cta{font-size:.87rem;color:var(--muted);margin-top:14px}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(44px,5vw,64px)}
+.eyebrow{display:inline-block;font-size:.775rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);background:var(--accent-50);border:1px solid #F0E2CE;padding:7px 14px;border-radius:99px;margin-bottom:24px}
+.hero h1{max-width:15ch}
+.hero .lede{font-size:clamp(1.06rem,1.7vw,1.28rem);color:var(--body);margin-top:22px;max-width:56ch}
+.hero-cta{margin-top:34px}
+
+/* ---------- TRUST PANEL ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-alt);padding:0}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.trust-item{padding:30px 26px;text-align:center;border-left:1px solid var(--line)}
+.trust-item:first-child{border-left:none}
+.trust-num{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.5rem);color:var(--navy);line-height:1;font-weight:600;letter-spacing:-.02em}
+.trust-lab{font-size:.9rem;color:var(--muted);margin-top:9px;line-height:1.4}
+
+/* ---------- USP ---------- */
+.kicker{font-size:.79rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.usp-list{margin-top:52px;display:grid;gap:0}
+.usp{padding:34px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;gap:26px;align-items:start}
+.usp:last-child{border-bottom:1px solid var(--line)}
+.usp-ico{width:52px;height:52px;border-radius:12px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.usp-ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.usp h2{font-size:clamp(1.25rem,2vw,1.5rem);letter-spacing:-.015em}
+.usp p{color:var(--body);max-width:62ch}
+
+/* ---------- USP 2 / VISUAL ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,70px);align-items:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 26px 24px;box-shadow:0 1px 3px rgba(16,27,39,.05)}
+.fig-title{font-size:.94rem;font-weight:700;color:var(--ink);letter-spacing:-.005em}
+.fig-sub{font-size:.83rem;color:var(--muted);margin-top:3px}
+.tl{margin-top:26px}
+.tl-bar{display:flex;height:15px;border-radius:4px;overflow:hidden;gap:2px}
+.tl-seg{height:100%}
+.s1{flex:3;background:var(--navy);border-radius:4px 0 0 4px}
+.s2{flex:2;background:var(--blue)}
+.s3{flex:2;background:#8FB6D4}
+.s4{flex:2.4;background:repeating-linear-gradient(135deg,#D6DEE6,#D6DEE6 5px,#E9EEF3 5px,#E9EEF3 10px);border-radius:0 4px 4px 0}
+.tl-ax{display:flex;margin-top:9px;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-ax span{flex:3}.tl-ax span:nth-child(2){flex:2}.tl-ax span:nth-child(3){flex:2}.tl-ax span:nth-child(4){flex:2.4}
+.tl-ax span:last-child{flex:0 0 auto;text-align:right}
+.tl-key{margin-top:22px;display:grid;gap:11px}
+.tl-key div{display:flex;gap:11px;align-items:flex-start;font-size:.875rem;line-height:1.45;color:var(--body)}
+.dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto;margin-top:5px}
+.fig-note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.775rem;color:var(--muted);line-height:1.5}
+
+/* ---------- STEPS ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,44px);margin-top:54px}
+.step{position:relative;padding-top:24px;border-top:3px solid var(--blue)}
+.step-n{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:11px}
+.step h2{font-size:1.2rem;letter-spacing:-.01em}
+.step p{font-size:.965rem}
+
+/* ---------- TESTIMONIALS ---------- */
+.draft-flag{background:#FEF6E7;border:1px solid #E8CFA0;border-left:4px solid var(--accent);border-radius:8px;padding:15px 19px;font-size:.87rem;color:#7A4A0B;margin-bottom:38px;line-height:1.55}
+.draft-flag b{color:#5C3708}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 27px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(16,27,39,.05)}
+.quote .mark{font-family:var(--serif);font-size:2.6rem;color:#C8D8E6;line-height:.6;margin-bottom:16px}
+.quote p{font-size:.965rem;color:var(--ink);flex:1;margin:0}
+.attr{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.855rem;color:var(--muted)}
+.attr b{color:var(--ink);display:block;font-weight:600}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:44px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;position:relative;font-family:var(--serif);font-size:clamp(1.06rem,1.65vw,1.22rem);color:var(--ink);font-weight:600;letter-spacing:-.01em;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+summary::after{content:"";position:absolute;right:6px;top:31px;width:11px;height:11px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .2s ease}
+details[open] summary::after{transform:rotate(-135deg);top:34px}
+.answer{padding:0 0 26px;max-width:70ch}
+.answer p{margin-top:0}
+.answer p+p{margin-top:.85em}
+
+/* ---------- FINAL CTA + FORM ---------- */
+.close{background:var(--navy);color:#D3E1EE}
+.close h2,.close .sec-title{color:#fff}
+.close .lede{color:#B9CDDF;font-size:1.08rem;margin-top:18px;max-width:52ch}
+.close-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,66px);align-items:start}
+.close-points{margin-top:32px;display:grid;gap:13px}
+.close-points div{display:flex;gap:12px;font-size:.95rem;color:#C6D8E7;line-height:1.5}
+.tick{flex:0 0 auto;width:19px;height:19px;margin-top:3px;color:#6FB0E2}
+.tick svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.card{background:#fff;border-radius:16px;padding:clamp(26px,3.4vw,38px);box-shadow:0 18px 44px rgba(2,17,32,.28)}
+.card h3{font-family:var(--serif);font-size:1.42rem;color:var(--ink)}
+.card .sub{font-size:.9rem;color:var(--muted);margin-top:6px}
+.prog{display:flex;gap:7px;margin:22px 0 26px}
+.prog i{height:4px;flex:1;background:var(--line);border-radius:99px;transition:background .25s ease}
+.prog i.on{background:var(--blue)}
+.fld{margin-bottom:18px}
+label{display:block;font-size:.875rem;font-weight:600;color:var(--ink);margin-bottom:7px}
+input[type=text],input[type=tel],input[type=email],input[type=date]{width:100%;padding:13px 15px;font-size:1rem;font-family:var(--sans);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,95,165,.13)}
+input.err{border-color:#B3261E;background:#FEF7F6}
+.hint{font-size:.79rem;color:var(--muted);margin-top:6px;line-height:1.45}
+.opts{display:flex;gap:10px}
+.opt{flex:1;position:relative}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt span{display:block;text-align:center;padding:12px 8px;font-size:.94rem;font-weight:500;color:var(--body);border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:all .14s ease;user-select:none}
+.opt input:checked+span{border-color:var(--blue);background:var(--blue-100);color:var(--navy);font-weight:600}
+.opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.msg{font-size:.83rem;color:#B3261E;margin-top:-6px;margin-bottom:14px;display:none}
+.msg.show{display:block}
+.row{display:flex;gap:11px;margin-top:6px}
+.row .btn{flex:1}
+.legal{font-size:.755rem;color:var(--muted);margin-top:17px;line-height:1.5}
+.legal a{color:var(--blue)}
+.done{text-align:center;padding:22px 4px}
+.done .ok{width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:#E6F4EA;display:flex;align-items:center;justify-content:center;color:#1E7B45}
+.done .ok svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wa{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:var(--navy);font-weight:600;text-decoration:none;font-size:.95rem;border-bottom:1.5px solid #C8D8E6;padding-bottom:2px}
+.wa:hover{border-color:var(--blue)}
+
+/* ---------- FOOTER ---------- */
+footer{background:#03203C;color:#8FA9C0;padding:52px 0 44px;font-size:.855rem;line-height:1.65}
+footer b{color:#DCE7F1}
+.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.11)}
+footer a{color:#9FC4E2;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.disc{margin-top:26px;font-size:.775rem;color:#7A93A9;line-height:1.6;max-width:88ch}
+.disc p+p{margin-top:.8em}
+
+@media(max-width:900px){
+  .split,.close-grid{grid-template-columns:1fr}
+  .steps,.quotes{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .trust-item{border-left:none;border-top:1px solid var(--line);text-align:left;display:flex;align-items:baseline;gap:16px;padding:22px 4px}
+  .trust-item:first-child{border-top:none}
+  .trust-num{flex:0 0 auto;min-width:104px}
+  .trust-lab{margin-top:0}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .logo span{display:none}
+  .btn-lg{width:100%;text-align:center}
+  .usp{grid-template-columns:1fr;gap:16px}
+  .row{flex-direction:column}
+  .tl-ax{font-size:.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV : logo + CTA only, sticky ============ -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">
+      <b>Jason Wong</b>
+      <span>FINNO Group</span>
+    </a>
+    <a href="#quote" class="btn btn-sm">Get My Quotation</a>
+  </div>
+</nav>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">For Malaysians aged 45–60</span>
+    <h1>Your medical card premium will never be lower than it is today.</h1>
+    <p class="lede">Every birthday raises the price. Somewhere around 60 to 65, most insurers stop accepting new applications altogether. If you've been putting this off, this is the point where waiting starts to cost you real money — and eventually, the option itself.</p>
+    <div class="hero-cta">
+      <a href="#quote" class="btn btn-lg">Get My Personalised Quotation</a>
+      <p class="under-cta">Six fields, about two minutes. A reply within one working day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST PANEL ============ -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-num">11 years</div>
+        <div class="trust-lab">Advising Malaysian families on medical protection</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">500+</div>
+        <div class="trust-lab">Clients served across KL, Selangor, Perak, Penang and Kedah</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">97%</div>
+        <div class="trust-lab">Of the claims I have submitted for clients have been paid</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. UNIQUE SELLING POINTS ============ -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Why clients stay with me</p>
+    <h2 class="sec-title">Buying the card is the easy part.<br>Everything after it is the job.</h2>
+
+    <div class="usp-list">
+
+      <div class="usp">
+        <div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.6"/></svg></div>
+        <div>
+          <h2>When you're in the hospital, you call me — not a hotline.</h2>
+          <p>Guarantee letters, admission paperwork, the back-and-forth with the claims department: that is my work, not yours. Of the claims I have submitted for clients over eleven years, 97% have been paid. On the ones that weren't, I told the client honestly why before we filed — I would rather lose a case than waste your time on a claim that was never going to succeed.</p>
+        </div>
+      </div>
+
+      <div class="usp">
+        <div class="usp-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+        <div>
+          <h2>I'm still the same number you called on day one.</h2>
+          <p>A medical card is not a set-and-forget purchase. Hospital charges rise, your health changes, and the limits that looked generous when you signed can quietly stop being enough. I review every client's plan once a year and tell them plainly whether it still holds up. Clients who joined me in my first years are still with me now.</p>
+        </div>
+      </div>
+
+      <div class="usp">
+        <div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M4 20V9m5 11V4m5 16v-7m5 7V7"/></svg></div>
+        <div>
+          <h2>A licensed adviser, not a salesperson working a target.</h2>
+          <p>I'm a Senior Partner at FINNO GROUP and an authorised agent representing Allianz Life Insurance Malaysia Berhad — so you always know exactly whose products I'm recommending. I will walk you through what a plan does <em>not</em> cover, what a waiting period and a co-insurance clause actually mean in ringgit, and when the honest answer is that you already have enough.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. UNIQUE SELLING POINT (2) — with visual ============ -->
+<section class="alt">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">The cost of waiting</p>
+      <h2 class="sec-title">It isn't only about price. It's about whether you still qualify.</h2>
+      <p>Medical card premiums are set by your age when you enter — and they step up as you move into each higher age band. That part is predictable, and it is why the figure never improves by thinking about it for another year.</p>
+      <p>The part people underestimate is health. Underwriting is based on your medical history <em>at the point of application</em>. A diagnosis between now and whenever you finally get around to it can mean an exclusion on that condition, a loading on your premium, or a decline. For underwriting purposes, the healthiest you will ever be is today.</p>
+      <div style="margin-top:32px">
+        <a href="#quote" class="btn btn-lg">See Where I Stand</a>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="fig-title">The entry window for a new medical card</div>
+      <div class="fig-sub">Roughly how eligibility narrows with age in Malaysia</div>
+
+      <div class="tl">
+        <div class="tl-bar">
+          <div class="tl-seg s1"></div>
+          <div class="tl-seg s2"></div>
+          <div class="tl-seg s3"></div>
+          <div class="tl-seg s4"></div>
+        </div>
+        <div class="tl-ax"><span>45</span><span>55</span><span>60</span><span>65</span><span>70+</span></div>
+      </div>
+
+      <div class="tl-key">
+        <div><i class="dot" style="background:var(--navy)"></i><span><b>45–55 &nbsp;·&nbsp; Widest choice.</b> Most plans open to you, simplest underwriting, lowest entry premium you will ever be quoted.</span></div>
+        <div><i class="dot" style="background:var(--blue)"></i><span><b>55–60 &nbsp;·&nbsp; Still open.</b> Expect medical check-ups and closer questions about your history.</span></div>
+        <div><i class="dot" style="background:#8FB6D4"></i><span><b>60–65 &nbsp;·&nbsp; Narrowing.</b> Fewer plans accept new entrants; underwriting is stricter and slower.</span></div>
+        <div><i class="dot" style="background:#D6DEE6"></i><span><b>65+ &nbsp;·&nbsp; Largely closed.</b> Most insurers no longer accept brand-new medical card applications.</span></div>
+      </div>
+
+      <p class="fig-note">Illustrative only. Entry-age limits, underwriting requirements and renewal terms differ by insurer and by plan, and are subject to change. This is not a quotation and not a statement of Allianz's underwriting rules — I'll confirm exactly where you stand for the plan that fits you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. HOW IT WORKS ============ -->
+<section>
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2 class="sec-title">Three steps, and no surprises in between.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">Step 1</div>
+        <h2>Give me your basics</h2>
+        <p>Six fields, about two minutes. Your date of birth, gender and smoking status are what actually determine the premium — without them any number I give you is a guess, and I'd rather not guess with your money.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">Step 2</div>
+        <h2>I prepare your illustration</h2>
+        <p>Within one working day you'll have real figures for your age: annual and lifetime limits, room and board, deductible options, and what the premium looks like now compared with entering at 55 or 60.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">Step 3</div>
+        <h2>We talk it through — then you decide</h2>
+        <p>Thirty minutes on a call, or coffee if you're in KL, Selangor, Perak, Penang or Kedah. No obligation. If the honest answer is that the card you already hold is good enough, I'll tell you that instead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. TESTIMONIALS ============ -->
+<section class="alt">
+  <div class="wrap">
+
+    <!-- =========================================================
+         JASON — READ THIS BEFORE YOU PUBLISH
+         The three quotes below are DRAFTS I wrote as examples.
+         They are not real client statements. Replace each one with
+         a genuine quote you have written permission to use, then
+         DELETE the yellow .draft-flag box directly below.
+         Publishing invented testimonials would breach both
+         Malaysian advertising rules and BNM/LIAM market-conduct
+         expectations — please don't ship this section as-is.
+    ========================================================== -->
+    <div class="draft-flag">
+      <b>⚠ Placeholder — do not publish.</b> These three quotes are drafts written as examples of the right length and tone. Replace them with real, approved client quotes, then delete this box (search the HTML for <code>draft-flag</code>).
+    </div>
+
+    <p class="kicker">In their words</p>
+    <h2 class="sec-title">What clients say</h2>
+
+    <div class="quotes" style="margin-top:44px">
+      <div class="quote">
+        <div class="mark">&ldquo;</div>
+        <p>I took out my first medical card at 52 and I was certain I'd left it too late. Jason went through exactly what would be excluded and what wouldn't, and he didn't oversell any of it. Two years later I was admitted for a stent procedure — he sorted out the guarantee letter while I was still in the emergency ward.</p>
+        <div class="attr"><b>[Client name]</b>54, Petaling Jaya</div>
+      </div>
+      <div class="quote">
+        <div class="mark">&ldquo;</div>
+        <p>My card was written in 2003 with a RM50,000 annual limit and I'd never once looked at it. Jason showed me what a single week in ICU costs in a private hospital today. I did not enjoy that number, but I'm very glad I saw it before I needed it rather than after.</p>
+        <div class="attr"><b>[Client name]</b>49, Ipoh</div>
+      </div>
+      <div class="quote">
+        <div class="mark">&ldquo;</div>
+        <p>What I appreciate most is that he still calls once a year to check whether anything has changed. My previous agent stopped answering messages about three months after the first premium went through.</p>
+        <div class="attr"><b>[Client name]</b>58, Penang</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FAQ ============ -->
+<section>
+  <div class="wrap narrow">
+    <p class="kicker">Straight answers</p>
+    <h2 class="sec-title">Questions I get asked every week</h2>
+
+    <div class="faq">
+      <details>
+        <summary>I'm 55. Aren't I too old to get a medical card now?</summary>
+        <div class="answer">
+          <p>Almost certainly not. Insurers in Malaysia generally accept new medical card applications up to somewhere around age 60 to 65, though the exact ceiling and the required medical evidence vary by insurer and by plan. Above 50 you should expect a medical check-up as part of the process.</p>
+          <p>The practical point is this: the window is still open to you, and it narrows every year you leave it.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I have high blood pressure and high cholesterol. Will I just be rejected?</summary>
+        <div class="answer">
+          <p>Not automatically. Common, well-controlled conditions are frequently accepted — sometimes at standard terms, sometimes with an exclusion on that specific condition, sometimes with a loading on the premium. The outcome depends on your full medical history and the insurer's underwriting.</p>
+          <p>What matters far more is that you disclose everything at application. Non-disclosure is the single most common reason a claim is rejected years later, when the money is actually needed. I would much rather submit an honest application that comes back with an exclusion than a tidy one that collapses at claim stage.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why is my premium so much higher than what my colleague paid at 30?</summary>
+        <div class="answer">
+          <p>Medical card pricing is driven by your age at entry and by medical inflation, and it steps up as you move into higher age bands. It isn't a penalty for having waited — it reflects a genuinely higher likelihood of hospitalisation at your age, which is the same reason the cover is worth more to you now than it was at 30.</p>
+          <p>It also means the number does not improve by waiting. Whatever you're quoted this year is the lowest entry premium you will be offered.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I already have a medical card from years ago. Do I really need another one?</summary>
+        <div class="answer">
+          <p>Possibly not, and I'll say so if that's the case. Often the right move isn't a new card at all — it's checking the annual limit, the lifetime limit, the room and board rate and the co-insurance terms on what you already hold.</p>
+          <p>A card written twenty years ago with a RM100,000 annual limit and a RM150 room rate can fall well short of one serious hospitalisation at today's private-hospital charges. Send me your existing policy and I'll go through it with you either way.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What actually happens after I submit the form?</summary>
+        <div class="answer">
+          <p>I'll contact you within one working day, by WhatsApp or email — whichever you'd prefer — with a personalised illustration based on your age, gender and smoking status. We then talk it through at a time that suits you.</p>
+          <p>No calls at odd hours, no daily follow-ups, and your details are not passed to anyone else. If you decide it isn't for you, one message ends it.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. FINAL CTA + FORM ============ -->
+<section class="close" id="quote">
+  <div class="wrap close-grid">
+    <div>
+      <h2 class="sec-title">The cheapest medical card you'll ever be offered is the one you qualify for today.</h2>
+      <p class="lede">Six fields, about two minutes. You'll have a personalised illustration within one working day — and a straight answer about whether you need one at all.</p>
+      <div class="close-points">
+        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>A real illustration with your numbers, not a generic brochure</span></div>
+        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>No obligation, and no pressure to decide on the call</span></div>
+        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Your details stay with me — never sold or shared</span></div>
+      </div>
+      <a class="wa" href="https://wa.me/60122476484?text=Hi%20Jason%2C%20I%27d%20like%20to%20ask%20about%20a%20medical%20card." target="_blank" rel="noopener">Prefer to just message me? WhatsApp 012-247 6484 →</a>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+      <form id="quoteForm" novalidate>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+          <h3>Get your personalised illustration</h3>
+          <p class="sub">Step 1 of 2 — how to reach you</p>
+          <div class="prog"><i class="on"></i><i></i></div>
+
+          <div class="fld">
+            <label for="fullname">Full name (as per IC)</label>
+            <input type="text" id="fullname" name="fullname" autocomplete="name" placeholder="Wong Mei Ling">
+          </div>
+          <div class="msg" id="e-fullname">Please enter your name.</div>
+
+          <div class="fld">
+            <label for="mobile">Mobile number</label>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" placeholder="012-345 6789" inputmode="tel">
+            <p class="hint">I'll WhatsApp your illustration here.</p>
+          </div>
+          <div class="msg" id="e-mobile">Please enter a valid Malaysian mobile number.</div>
+
+          <div class="fld">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com">
+          </div>
+          <div class="msg" id="e-email">Please enter a valid email address.</div>
+
+          <button type="button" class="btn btn-block" id="next">Continue →</button>
+          <p class="legal">Takes about two minutes. No obligation.</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" style="display:none">
+          <h3>Almost there</h3>
+          <p class="sub">Step 2 of 2 — what determines your premium</p>
+          <div class="prog"><i class="on"></i><i class="on"></i></div>
+
+          <div class="fld">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" name="dob" min="1930-01-01">
+            <p class="hint">Age at entry is the single biggest factor in your premium.</p>
+          </div>
+          <div class="msg" id="e-dob">Please enter a valid date of birth.</div>
+
+          <div class="fld">
+            <label>Gender</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+              <label class="opt"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            </div>
+          </div>
+          <div class="msg" id="e-gender">Please select one.</div>
+
+          <div class="fld">
+            <label>Do you smoke?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="smoker" value="Non-smoker"><span>No</span></label>
+              <label class="opt"><input type="radio" name="smoker" value="Smoker"><span>Yes</span></label>
+            </div>
+            <p class="hint">Answer honestly — this affects both your premium and, later, your claim.</p>
+          </div>
+          <div class="msg" id="e-smoker">Please select one.</div>
+
+          <div class="row">
+            <button type="button" class="btn btn-ghost" id="back" style="flex:0 0 34%">← Back</button>
+            <button type="submit" class="btn" id="submitBtn">Send My Details</button>
+          </div>
+          <p class="legal">By submitting, you agree that Jason Wong may contact you about medical insurance. Your details are used only for this purpose and are never sold or shared. You can ask me to delete them at any time.</p>
+        </div>
+
+        <!-- SUCCESS -->
+        <div id="done" style="display:none">
+          <div class="done">
+            <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <h3>Got it — thank you.</h3>
+            <p style="color:var(--body);margin-top:10px">I'll prepare your illustration and get back to you within one working day. If it's urgent, WhatsApp me directly and I'll reply sooner.</p>
+            <a class="wa" href="https://wa.me/60122476484" target="_blank" rel="noopener" style="justify-content:center">WhatsApp 012-247 6484 →</a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <b>Jason Wong</b> &nbsp;·&nbsp; Senior Partner, FINNO GROUP<br>
+        Authorised agent representing Allianz Life Insurance Malaysia Berhad
+      </div>
+      <div>
+        WhatsApp / Call: <a href="https://wa.me/60122476484">012-247 6484</a><br>
+        Serving Kuala Lumpur, Selangor, Perak, Penang &amp; Kedah
+      </div>
+    </div>
+
+    <div class="disc">
+      <p>This page is prepared by Jason Wong, an authorised insurance agent, and is intended for Malaysian residents only. It is general information for your consideration and does not take into account your particular financial circumstances, needs or objectives. It is not a contract of insurance, not an offer, and not a quotation.</p>
+      <p>Benefits, exclusions, waiting periods, entry-age limits and premium rates are governed solely by the terms of the policy contract issued by the insurer, and are subject to underwriting approval. Premiums for medical plans are not guaranteed and may be revised. Please read the Product Disclosure Sheet, Sales Illustration and policy contract in full before you commit.</p>
+      <p>The service figures shown on this page reflect Jason Wong's personal record of client service and of claims submitted on behalf of clients over eleven years. They describe past service outcomes only and are not a promise, guarantee or prediction that any future claim will be approved. All claim decisions rest entirely with the insurer.</p>
+      <p style="margin-top:1.3em">&copy; <span id="yr">2026</span> Jason Wong, FINNO GROUP. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   JASON — YOUR n8n WEBHOOK
+   This is your TEST url. It only receives data while the n8n workflow
+   is open in the editor with "Listen for test event" active — it goes
+   dead the moment you close the tab.
+   BEFORE YOU GO LIVE: activate the workflow in n8n, then change
+   "/webhook-test/" below to "/webhook/" — that's the production URL.
+   ===================================================================== */
+const WEBHOOK_URL = "https://n8n.srv1120581.hstgr.cloud/webhook/Jason";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const form  = document.getElementById('quoteForm');
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const doneP = document.getElementById('done');
+
+function showErr(id, on){
+  const m = document.getElementById('e-' + id);
+  if (m) m.classList.toggle('show', on);
+  const f = document.getElementById(id);
+  if (f) f.classList.toggle('err', on);
+}
+
+function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function radio(name){ const el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+
+function validStep1(){
+  let ok = true;
+  const name = val('fullname');
+  const mob  = val('mobile');
+  const mail = val('email');
+
+  showErr('fullname', false); showErr('mobile', false); showErr('email', false);
+
+  if (name.length < 2){ showErr('fullname', true); ok = false; }
+  // Malaysian mobile: 9-12 digits once symbols and country code are stripped
+  const digits = mob.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 13){ showErr('mobile', true); ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ showErr('email', true); ok = false; }
+  return ok;
+}
+
+function validStep2(){
+  let ok = true;
+  showErr('dob', false);
+  document.getElementById('e-gender').classList.remove('show');
+  document.getElementById('e-smoker').classList.remove('show');
+
+  const dob = val('dob');
+  if (!dob){ showErr('dob', true); ok = false; }
+  else {
+    const age = (Date.now() - new Date(dob).getTime()) / 31557600000;
+    if (!(age > 0 && age < 100)){ showErr('dob', true); ok = false; }
+  }
+  if (!radio('gender')){ document.getElementById('e-gender').classList.add('show'); ok = false; }
+  if (!radio('smoker')){ document.getElementById('e-smoker').classList.add('show'); ok = false; }
+  return ok;
+}
+
+document.getElementById('next').addEventListener('click', function(){
+  if (!validStep1()) return;
+  step1.style.display = 'none';
+  step2.style.display = 'block';
+  document.getElementById('quote').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('back').addEventListener('click', function(){
+  step2.style.display = 'none';
+  step1.style.display = 'block';
+});
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  if (!validStep2()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  const dob = val('dob');
+  const payload = {
+    full_name: val('fullname'),
+    mobile:    val('mobile'),
+    email:     val('email'),
+    dob:       dob,
+    age:       Math.floor((Date.now() - new Date(dob).getTime()) / 31557600000),
+    gender:    radio('gender'),
+    smoking:   radio('smoker'),
+    source:    'Medical card landing page',
+    submitted: new Date().toISOString()
+  };
+
+  const configured = WEBHOOK_URL.indexOf('PASTE_YOUR') === -1;
+
+  if (!configured){
+    console.warn('[FORM] Demo mode — no webhook configured. Payload that would be sent:', payload);
+    finish();
+    return;
+  }
+
+  const body = JSON.stringify(payload);
+
+  try {
+    // Preferred path: proper JSON POST. Needs CORS allowed in the n8n
+    // Webhook node (set "Allowed Origins (CORS)" to * or to your domain).
+    const res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: body
+    });
+    if (!res.ok){
+      // The request reached n8n but it answered with an error — most likely
+      // the workflow is not active, or the test URL has stopped listening.
+      // Do NOT retry here, or the lead gets recorded twice.
+      throw Object.assign(new Error('HTTP ' + res.status), {reachedServer: true});
+    }
+    finish();
+  } catch (err) {
+    if (err.reachedServer){
+      console.error('[FORM] n8n rejected the request:', err.message);
+      btn.disabled = false;
+      btn.textContent = 'Send My Details';
+      alert("Sorry — something went wrong sending that. Please WhatsApp me at 012-247 6484 and I'll pick it up straight away.");
+      return;
+    }
+    // Network or CORS failure. With a JSON content-type the browser sends a
+    // preflight first, so nothing reached n8n — a retry cannot duplicate.
+    console.warn('[FORM] JSON POST failed (' + err.message + ') — retrying without CORS preflight.');
+    try {
+      // Fallback: a "simple" request the browser sends without a preflight.
+      // n8n still receives the JSON in the request body, so the lead is not
+      // lost even if CORS has not been configured yet.
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type':'text/plain;charset=UTF-8'},
+        body: body
+      });
+      finish();
+    } catch (err2) {
+      console.error('[FORM] Submission failed completely:', err2);
+      btn.disabled = false;
+      btn.textContent = 'Send My Details';
+      alert("Sorry — something went wrong sending that. Please WhatsApp me at 012-247 6484 and I'll pick it up straight away.");
+    }
+  }
+});
+
+function finish(){
+  step2.style.display = 'none';
+  doneP.style.display = 'block';
+  document.getElementById('quote').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// Clear the error state as soon as the person starts fixing the field
+['fullname','mobile','email','dob'].forEach(function(id){
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', function(){ showErr(id, false); });
+});
+form.querySelectorAll('input[type=radio]').forEach(function(r){
+  r.addEventListener('change', function(){
+    const m = document.getElementById('e-' + r.name);
+    if (m) m.classList.remove('show');
+  });
+});
+</script>
+</body>
+</html>
