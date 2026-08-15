@@ -565,11 +565,13 @@ footer a:hover{text-decoration:underline}
 <script>
 /* =====================================================================
    JASON — YOUR n8n WEBHOOK
-   This is your TEST url. It only receives data while the n8n workflow
-   is open in the editor with "Listen for test event" active — it goes
-   dead the moment you close the tab.
-   BEFORE YOU GO LIVE: activate the workflow in n8n, then change
-   "/webhook-test/" below to "/webhook/" — that's the production URL.
+   This is the PRODUCTION url. It only works while the workflow is
+   switched to Active in n8n — if you deactivate it, live leads stop
+   arriving and the form shows the "please WhatsApp me" error.
+   To go back to testing, change "/webhook/" below to "/webhook-test/"
+   and hit "Listen for test event" in the editor.
+   Also set the Webhook node's "Allowed Origins (CORS)" to your
+   Cloudflare domain (or *), or the browser will block the submission.
    ===================================================================== */
 const WEBHOOK_URL = "https://n8n.srv1120581.hstgr.cloud/webhook/Jason";
 

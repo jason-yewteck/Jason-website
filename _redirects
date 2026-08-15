@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. Syntax: <from> <to> <status>
+# The page used to be called landingpage.html. If that URL is already out
+# there in an ad, a QR code or a WhatsApp message, this keeps it working.
+/landingpage.html / 301

@@ -1,0 +1,21 @@
+# Cloudflare Pages response headers.
+# Syntax: a URL pattern on its own line, then indented "Name: value" lines.
+
+/*
+  # Stop the page being embedded in an iframe on someone else's site
+  # (clickjacking protection).
+  X-Frame-Options: DENY
+  # Don't let browsers guess a file's type against its declared one.
+  X-Content-Type-Options: nosniff
+  # Send the full URL to our own pages, only the domain to outside sites.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # This page needs none of these hardware APIs, so switch them all off.
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+
+# HTML is never cached by the browser, so edits go live the moment you
+# redeploy. Pages still serves it fast from Cloudflare's own edge cache.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
