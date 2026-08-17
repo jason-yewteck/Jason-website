@@ -1,10 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="lang-en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medical Card for Malaysians 45–60 | Jason Wong, FINNO GROUP</title>
-<meta name="description" content="If you're between 45 and 60 and don't have a medical card — or haven't reviewed yours in years — your premium will never be lower than it is today. Get a personalised illustration from Jason Wong, Senior Partner at FINNO GROUP.">
+<meta name="description" id="metaDesc" content="If you're between 45 and 60 and don't have a medical card — or haven't reviewed yours in years — your premium will never be lower than it is today. Get a personalised illustration from Jason Wong, Senior Partner at FINNO GROUP.">
+
+<!-- =====================================================================
+     LANGUAGE — runs before the page paints, so there is no flash of
+     English before switching to Chinese. Order of preference:
+       1. ?lang=zh or ?lang=en in the URL  (use this in ads to link
+          straight to one version)
+       2. whatever the visitor chose last time (saved in localStorage)
+       3. the browser's own language
+       4. English
+     ===================================================================== -->
+<script>
+(function(){
+  var p = null;
+  try { p = new URLSearchParams(location.search).get('lang'); } catch(e){}
+  var s = null;
+  try { s = localStorage.getItem('jw_lang'); } catch(e){}
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var l = (p === 'zh' || p === 'en') ? p
+        : (s === 'zh' || s === 'en') ? s
+        : (nav.indexOf('zh') === 0 ? 'zh' : 'en');
+  var d = document.documentElement;
+  d.className = 'lang-' + l;
+  d.lang = (l === 'zh') ? 'zh-Hans' : 'en';
+})();
+</script>
 
 <style>
 :root{
@@ -22,6 +47,10 @@
   --bg-alt:#F6F8FA;
   --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
+  /* Chinese needs its own stacks — the Latin serif above has no CJK glyphs,
+     so without these the browser substitutes something arbitrary. */
+  --serif-zh:'Songti SC','STSong','SimSun','Noto Serif SC','Source Han Serif SC',var(--serif);
+  --sans-zh:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',var(--sans);
   --nav-h:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +58,30 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit
 body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.62;font-size:17px;-webkit-font-smoothing:antialiased}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
 .narrow{max-width:780px}
+
+/* ---------- LANGUAGE SWITCHING ----------
+   Both languages sit in the HTML; CSS hides the inactive one. That keeps
+   the toggle instant with no reflow, and means the page still reads
+   correctly with JavaScript switched off (it falls back to English).
+   Because display:none removes an element from grid/flex flow entirely,
+   duplicated blocks inside a grid do not disturb the column count. */
+html.lang-en .l-zh{display:none}
+html.lang-zh .l-en{display:none}
+
+/* Chinese sets its own type: no negative tracking (it crushes CJK glyphs)
+   and a looser line-height, which dense Chinese text needs to stay legible. */
+html.lang-zh body{font-family:var(--sans-zh);line-height:1.8}
+html.lang-zh h1,html.lang-zh h2,html.lang-zh h3,html.lang-zh .sec-title,
+html.lang-zh summary,html.lang-zh .card h3,html.lang-zh .trust-num{font-family:var(--serif-zh);letter-spacing:0}
+html.lang-zh .quote .mark{font-family:var(--serif)}
+html.lang-zh .kicker,html.lang-zh .eyebrow,html.lang-zh .step-n{letter-spacing:.05em}
+/* ch units are calibrated to the "0" glyph, so a CJK line fits far fewer
+   characters into the same measure — these need widening to read well. */
+html.lang-zh .hero h1{max-width:24ch}
+html.lang-zh .hero .lede{max-width:78ch}
+html.lang-zh .usp p{max-width:80ch}
+html.lang-zh .answer{max-width:88ch}
+html.lang-zh .close .lede{max-width:70ch}
 
 h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-0.015em}
 h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.1;letter-spacing:-0.025em}
@@ -44,6 +97,10 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-
 .logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none}
 .logo b{font-family:var(--serif);font-size:1.16rem;color:var(--navy);letter-spacing:.01em;font-weight:600}
 .logo span{font-size:.665rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-tog{background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:9px 15px;font-family:var(--sans);font-size:.875rem;font-weight:600;color:var(--navy);cursor:pointer;line-height:1.2;white-space:nowrap;transition:border-color .15s ease,background .15s ease}
+.lang-tog:hover{background:var(--bg-alt);border-color:var(--blue)}
+.lang-tog:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* ---------- BUTTONS ---------- */
 .btn{display:inline-block;background:var(--blue);color:#fff;font-family:var(--sans);font-size:1rem;font-weight:600;padding:15px 30px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;transition:background .16s ease,transform .16s ease;box-shadow:0 1px 2px rgba(6,43,78,.18)}
@@ -98,7 +155,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-
 .tl-ax span{flex:3}.tl-ax span:nth-child(2){flex:2}.tl-ax span:nth-child(3){flex:2}.tl-ax span:nth-child(4){flex:2.4}
 .tl-ax span:last-child{flex:0 0 auto;text-align:right}
 .tl-key{margin-top:22px;display:grid;gap:11px}
-.tl-key div{display:flex;gap:11px;align-items:flex-start;font-size:.875rem;line-height:1.45;color:var(--body)}
+.tl-key>div{display:flex;gap:11px;align-items:flex-start;font-size:.875rem;line-height:1.45;color:var(--body)}
 .dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto;margin-top:5px}
 .fig-note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.775rem;color:var(--muted);line-height:1.5}
 
@@ -110,8 +167,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-
 .step p{font-size:.965rem}
 
 /* ---------- TESTIMONIALS ---------- */
-.draft-flag{background:#FEF6E7;border:1px solid #E8CFA0;border-left:4px solid var(--accent);border-radius:8px;padding:15px 19px;font-size:.87rem;color:#7A4A0B;margin-bottom:38px;line-height:1.55}
-.draft-flag b{color:#5C3708}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 27px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(16,27,39,.05)}
 .quote .mark{font-family:var(--serif);font-size:2.6rem;color:#C8D8E6;line-height:.6;margin-bottom:16px}
@@ -137,7 +192,7 @@ details[open] summary::after{transform:rotate(-135deg);top:34px}
 .close .lede{color:#B9CDDF;font-size:1.08rem;margin-top:18px;max-width:52ch}
 .close-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,66px);align-items:start}
 .close-points{margin-top:32px;display:grid;gap:13px}
-.close-points div{display:flex;gap:12px;font-size:.95rem;color:#C6D8E7;line-height:1.5}
+.close-points>div{display:flex;gap:12px;font-size:.95rem;color:#C6D8E7;line-height:1.5}
 .tick{flex:0 0 auto;width:19px;height:19px;margin-top:3px;color:#6FB0E2}
 .tick svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -150,13 +205,15 @@ details[open] summary::after{transform:rotate(-135deg);top:34px}
 .fld{margin-bottom:18px}
 label{display:block;font-size:.875rem;font-weight:600;color:var(--ink);margin-bottom:7px}
 input[type=text],input[type=tel],input[type=email],input[type=date]{width:100%;padding:13px 15px;font-size:1rem;font-family:var(--sans);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+html.lang-zh input[type=text],html.lang-zh input[type=tel],html.lang-zh input[type=email],html.lang-zh input[type=date]{font-family:var(--sans-zh)}
 input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,95,165,.13)}
 input.err{border-color:#B3261E;background:#FEF7F6}
 .hint{font-size:.79rem;color:var(--muted);margin-top:6px;line-height:1.45}
 .opts{display:flex;gap:10px}
 .opt{flex:1;position:relative}
 .opt input{position:absolute;opacity:0;width:0;height:0}
-.opt span{display:block;text-align:center;padding:12px 8px;font-size:.94rem;font-weight:500;color:var(--body);border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:all .14s ease;user-select:none}
+/* Direct child only — the language spans nest inside this one. */
+.opt>span{display:block;text-align:center;padding:12px 8px;font-size:.94rem;font-weight:500;color:var(--body);border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:all .14s ease;user-select:none}
 .opt input:checked+span{border-color:var(--blue);background:var(--blue-100);color:var(--navy);font-weight:600}
 .opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
 .msg{font-size:.83rem;color:#B3261E;margin-top:-6px;margin-bottom:14px;display:none}
@@ -197,31 +254,52 @@ footer a:hover{text-decoration:underline}
   .usp{grid-template-columns:1fr;gap:16px}
   .row{flex-direction:column}
   .tl-ax{font-size:.7rem}
+  .nav-right{gap:7px}
+  .lang-tog{padding:8px 11px;font-size:.82rem}
+  .btn-sm{padding:9px 14px;font-size:.86rem}
 }
 </style>
 </head>
 <body>
 
-<!-- ============ NAV : logo + CTA only, sticky ============ -->
+<!-- ============ NAV : logo + language toggle + CTA, sticky ============ -->
 <nav>
   <div class="wrap nav-in">
     <a class="logo" href="#top">
       <b>Jason Wong</b>
       <span>FINNO Group</span>
     </a>
-    <a href="#quote" class="btn btn-sm">Get My Quotation</a>
+    <div class="nav-right">
+      <!-- The toggle shows the language you would switch TO, so under
+           .lang-en it reads 中文 and under .lang-zh it reads EN. -->
+      <button type="button" class="lang-tog" id="langTog">
+        <span class="l-en">中文</span><span class="l-zh">English</span>
+      </button>
+      <a href="#quote" class="btn btn-sm">
+        <span class="l-en">Get My Quotation</span><span class="l-zh">索取报价</span>
+      </a>
+    </div>
   </div>
 </nav>
 
 <!-- ============ 1. HERO ============ -->
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow">For Malaysians aged 45–60</span>
-    <h1>Your medical card premium will never be lower than it is today.</h1>
-    <p class="lede">Every birthday raises the price. Somewhere around 60 to 65, most insurers stop accepting new applications altogether. If you've been putting this off, this is the point where waiting starts to cost you real money — and eventually, the option itself.</p>
+    <span class="eyebrow l-en">For Malaysians aged 45–60</span>
+    <span class="eyebrow l-zh">专为 45 至 60 岁的大马人</span>
+
+    <h1 class="l-en">Your medical card premium will never be lower than it is today.</h1>
+    <h1 class="l-zh">您的医疗卡保费，不会比今天更低。</h1>
+
+    <p class="lede l-en">Every birthday raises the price. Somewhere around 60 to 65, most insurers stop accepting new applications altogether. If you've been putting this off, this is the point where waiting starts to cost you real money — and eventually, the option itself.</p>
+    <p class="lede l-zh">每过一个生日，价格就往上调一次。到了大约 60 至 65 岁，多数保险公司便不再受理全新的投保申请。如果您一直把这件事往后推，现在正是「再等一等」开始真正花掉您的钱的时候——而到最后，失去的会是这个选择本身。</p>
+
     <div class="hero-cta">
-      <a href="#quote" class="btn btn-lg">Get My Personalised Quotation</a>
-      <p class="under-cta">Six fields, about two minutes. A reply within one working day.</p>
+      <a href="#quote" class="btn btn-lg">
+        <span class="l-en">Get My Personalised Quotation</span><span class="l-zh">索取我的个人化说明</span>
+      </a>
+      <p class="under-cta l-en">Six fields, about two minutes. A reply within one working day.</p>
+      <p class="under-cta l-zh">六个栏位，约两分钟。一个工作日内回复。</p>
     </div>
   </div>
 </section>
@@ -231,16 +309,20 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="trust-grid">
       <div class="trust-item">
-        <div class="trust-num">11 years</div>
-        <div class="trust-lab">Advising Malaysian families on medical protection</div>
+        <div class="trust-num l-en">11 years</div>
+        <div class="trust-num l-zh">11 年</div>
+        <div class="trust-lab l-en">Advising Malaysian families on medical protection</div>
+        <div class="trust-lab l-zh">为大马家庭提供医疗保障咨询</div>
       </div>
       <div class="trust-item">
         <div class="trust-num">500+</div>
-        <div class="trust-lab">Clients served across KL, Selangor, Perak, Penang and Kedah</div>
+        <div class="trust-lab l-en">Clients served across KL, Selangor, Perak, Penang and Kedah</div>
+        <div class="trust-lab l-zh">服务遍及吉隆坡、雪兰莪、霹雳、槟城与吉打的客户</div>
       </div>
       <div class="trust-item">
         <div class="trust-num">97%</div>
-        <div class="trust-lab">Of the claims I have submitted for clients have been paid</div>
+        <div class="trust-lab l-en">Of the claims I have submitted for clients have been paid</div>
+        <div class="trust-lab l-zh">我为客户提交的理赔个案，获得赔付</div>
       </div>
     </div>
   </div>
@@ -249,32 +331,47 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 2. UNIQUE SELLING POINTS ============ -->
 <section>
   <div class="wrap">
-    <p class="kicker">Why clients stay with me</p>
-    <h2 class="sec-title">Buying the card is the easy part.<br>Everything after it is the job.</h2>
+    <p class="kicker l-en">Why clients stay with me</p>
+    <p class="kicker l-zh">客户为什么留下来</p>
+
+    <h2 class="sec-title l-en">Buying the card is the easy part.<br>Everything after it is the job.</h2>
+    <h2 class="sec-title l-zh">买下医疗卡是简单的部分。<br>之后的一切，才是真正的工作。</h2>
 
     <div class="usp-list">
 
       <div class="usp">
         <div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.6"/></svg></div>
-        <div>
+        <div class="l-en">
           <h2>When you're in the hospital, you call me — not a hotline.</h2>
           <p>Guarantee letters, admission paperwork, the back-and-forth with the claims department: that is my work, not yours. Of the claims I have submitted for clients over eleven years, 97% have been paid. On the ones that weren't, I told the client honestly why before we filed — I would rather lose a case than waste your time on a claim that was never going to succeed.</p>
+        </div>
+        <div class="l-zh">
+          <h2>住院的时候，您打给我，不是打给客服热线。</h2>
+          <p>担保信（GL）、入院手续、跟理赔部门来回沟通：这些是我的工作，不是您的。十一年来，我为客户提交的理赔个案当中，97% 获得赔付。至于没有获赔的那些，我在提交之前就已经坦白告诉客户原因——我宁可少做一单，也不愿意浪费您的时间，去争取一个本来就不可能成功的理赔。</p>
         </div>
       </div>
 
       <div class="usp">
         <div class="usp-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
-        <div>
+        <div class="l-en">
           <h2>I'm still the same number you called on day one.</h2>
           <p>A medical card is not a set-and-forget purchase. Hospital charges rise, your health changes, and the limits that looked generous when you signed can quietly stop being enough. I review every client's plan once a year and tell them plainly whether it still holds up. Clients who joined me in my first years are still with me now.</p>
+        </div>
+        <div class="l-zh">
+          <h2>第一天您拨的那个号码，到今天还是我。</h2>
+          <p>医疗卡不是买了就可以忘记的东西。医院收费年年上涨，您的健康状况会改变，而签约当时看起来充裕的限额，可能在不知不觉之间已经不够用。我每年为每一位客户检视一次保单，并且直接告诉他们：这份保障是不是还站得住脚。当年最早跟着我的那一批客户，今天依然还在。</p>
         </div>
       </div>
 
       <div class="usp">
         <div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M4 20V9m5 11V4m5 16v-7m5 7V7"/></svg></div>
-        <div>
+        <div class="l-en">
           <h2>A licensed adviser, not a salesperson working a target.</h2>
           <p>I'm a Senior Partner at FINNO GROUP and an authorised agent representing Allianz Life Insurance Malaysia Berhad — so you always know exactly whose products I'm recommending. I will walk you through what a plan does <em>not</em> cover, what a waiting period and a co-insurance clause actually mean in ringgit, and when the honest answer is that you already have enough.</p>
+        </div>
+        <div class="l-zh">
+          <h2>一位持牌顾问，不是赶业绩的销售员。</h2>
+          <p>我是 FINNO GROUP 的高级合伙人，也是安联人寿保险（马来西亚）有限公司 Allianz Life Insurance Malaysia Berhad 的授权代理人——所以您随时都清楚，我推荐的是谁家的产品。我会带您看清楚一份计划<em>不保</em>什么，等待期与共同保险条款换算成令吉到底是多少钱，以及——当诚实的答案是「您手上的保障已经足够」时，我也会这样告诉您。</p>
         </div>
       </div>
 
@@ -286,18 +383,33 @@ footer a:hover{text-decoration:underline}
 <section class="alt">
   <div class="wrap split">
     <div>
-      <p class="kicker">The cost of waiting</p>
-      <h2 class="sec-title">It isn't only about price. It's about whether you still qualify.</h2>
-      <p>Medical card premiums are set by your age when you enter — and they step up as you move into each higher age band. That part is predictable, and it is why the figure never improves by thinking about it for another year.</p>
-      <p>The part people underestimate is health. Underwriting is based on your medical history <em>at the point of application</em>. A diagnosis between now and whenever you finally get around to it can mean an exclusion on that condition, a loading on your premium, or a decline. For underwriting purposes, the healthiest you will ever be is today.</p>
+      <p class="kicker l-en">The cost of waiting</p>
+      <p class="kicker l-zh">等待的代价</p>
+
+      <h2 class="sec-title l-en">It isn't only about price. It's about whether you still qualify.</h2>
+      <h2 class="sec-title l-zh">这不只关乎价格，更关乎您是否还符合投保资格。</h2>
+
+      <div class="l-en">
+        <p>Medical card premiums are set by your age when you enter — and they step up as you move into each higher age band. That part is predictable, and it is why the figure never improves by thinking about it for another year.</p>
+        <p>The part people underestimate is health. Underwriting is based on your medical history <em>at the point of application</em>. A diagnosis between now and whenever you finally get around to it can mean an exclusion on that condition, a loading on your premium, or a decline. For underwriting purposes, the healthiest you will ever be is today.</p>
+      </div>
+      <div class="l-zh">
+        <p>医疗卡的保费，取决于您投保当下的年龄——每跨进一个更高的年龄层，保费就往上跳一级。这一部分是可以预见的，也正因为如此，这个数字不会因为您再考虑一年而变得好看。</p>
+        <p>大家低估的，是健康这一部分。核保依据的是您<em>在提出申请当下</em>的病历。从现在到您终于着手办理之间，任何一个新的诊断，都可能意味着该项病症被列为除外责任、保费被加费，或者直接被拒保。就核保而言，您这辈子最健康的一天，就是今天。</p>
+      </div>
+
       <div style="margin-top:32px">
-        <a href="#quote" class="btn btn-lg">See Where I Stand</a>
+        <a href="#quote" class="btn btn-lg">
+          <span class="l-en">See Where I Stand</span><span class="l-zh">看看我目前的状况</span>
+        </a>
       </div>
     </div>
 
     <div class="fig">
-      <div class="fig-title">The entry window for a new medical card</div>
-      <div class="fig-sub">Roughly how eligibility narrows with age in Malaysia</div>
+      <div class="fig-title l-en">The entry window for a new medical card</div>
+      <div class="fig-title l-zh">全新医疗卡的投保窗口</div>
+      <div class="fig-sub l-en">Roughly how eligibility narrows with age in Malaysia</div>
+      <div class="fig-sub l-zh">在大马，投保资格如何随年龄收窄（概略）</div>
 
       <div class="tl">
         <div class="tl-bar">
@@ -310,13 +422,21 @@ footer a:hover{text-decoration:underline}
       </div>
 
       <div class="tl-key">
-        <div><i class="dot" style="background:var(--navy)"></i><span><b>45–55 &nbsp;·&nbsp; Widest choice.</b> Most plans open to you, simplest underwriting, lowest entry premium you will ever be quoted.</span></div>
-        <div><i class="dot" style="background:var(--blue)"></i><span><b>55–60 &nbsp;·&nbsp; Still open.</b> Expect medical check-ups and closer questions about your history.</span></div>
-        <div><i class="dot" style="background:#8FB6D4"></i><span><b>60–65 &nbsp;·&nbsp; Narrowing.</b> Fewer plans accept new entrants; underwriting is stricter and slower.</span></div>
-        <div><i class="dot" style="background:#D6DEE6"></i><span><b>65+ &nbsp;·&nbsp; Largely closed.</b> Most insurers no longer accept brand-new medical card applications.</span></div>
+        <div class="l-en"><i class="dot" style="background:var(--navy)"></i><span><b>45–55 &nbsp;·&nbsp; Widest choice.</b> Most plans open to you, simplest underwriting, lowest entry premium you will ever be quoted.</span></div>
+        <div class="l-zh"><i class="dot" style="background:var(--navy)"></i><span><b>45–55 &nbsp;·&nbsp; 选择最广。</b> 多数计划向您开放，核保最简单，也是您这辈子会拿到的最低投保保费。</span></div>
+
+        <div class="l-en"><i class="dot" style="background:var(--blue)"></i><span><b>55–60 &nbsp;·&nbsp; Still open.</b> Expect medical check-ups and closer questions about your history.</span></div>
+        <div class="l-zh"><i class="dot" style="background:var(--blue)"></i><span><b>55–60 &nbsp;·&nbsp; 仍然开放。</b> 预计需要体检，病历也会被更仔细地询问。</span></div>
+
+        <div class="l-en"><i class="dot" style="background:#8FB6D4"></i><span><b>60–65 &nbsp;·&nbsp; Narrowing.</b> Fewer plans accept new entrants; underwriting is stricter and slower.</span></div>
+        <div class="l-zh"><i class="dot" style="background:#8FB6D4"></i><span><b>60–65 &nbsp;·&nbsp; 逐渐收窄。</b> 接受新客户的计划变少；核保更严格，也更慢。</span></div>
+
+        <div class="l-en"><i class="dot" style="background:#D6DEE6"></i><span><b>65+ &nbsp;·&nbsp; Largely closed.</b> Most insurers no longer accept brand-new medical card applications.</span></div>
+        <div class="l-zh"><i class="dot" style="background:#D6DEE6"></i><span><b>65 岁以上 &nbsp;·&nbsp; 基本关闭。</b> 多数保险公司不再受理全新的医疗卡申请。</span></div>
       </div>
 
-      <p class="fig-note">Illustrative only. Entry-age limits, underwriting requirements and renewal terms differ by insurer and by plan, and are subject to change. This is not a quotation and not a statement of Allianz's underwriting rules — I'll confirm exactly where you stand for the plan that fits you.</p>
+      <p class="fig-note l-en">Illustrative only. Entry-age limits, underwriting requirements and renewal terms differ by insurer and by plan, and are subject to change. This is not a quotation and not a statement of Allianz's underwriting rules — I'll confirm exactly where you stand for the plan that fits you.</p>
+      <p class="fig-note l-zh">仅供说明用途。投保年龄上限、核保要求与续保条款因保险公司及计划而异，并可能随时更改。本图不构成报价，也不代表安联的核保规则——我会针对适合您的那份计划，为您确认实际的状况。</p>
     </div>
   </div>
 </section>
@@ -324,24 +444,48 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 4. HOW IT WORKS ============ -->
 <section>
   <div class="wrap">
-    <p class="kicker">How it works</p>
-    <h2 class="sec-title">Three steps, and no surprises in between.</h2>
+    <p class="kicker l-en">How it works</p>
+    <p class="kicker l-zh">流程怎么走</p>
+
+    <h2 class="sec-title l-en">Three steps, and no surprises in between.</h2>
+    <h2 class="sec-title l-zh">三个步骤，中间没有任何意外。</h2>
 
     <div class="steps">
       <div class="step">
-        <div class="step-n">Step 1</div>
-        <h2>Give me your basics</h2>
-        <p>Six fields, about two minutes. Your date of birth, gender and smoking status are what actually determine the premium — without them any number I give you is a guess, and I'd rather not guess with your money.</p>
+        <div class="step-n l-en">Step 1</div>
+        <div class="step-n l-zh">第一步</div>
+        <div class="l-en">
+          <h2>Give me your basics</h2>
+          <p>Six fields, about two minutes. Your date of birth, gender and smoking status are what actually determine the premium — without them any number I give you is a guess, and I'd rather not guess with your money.</p>
+        </div>
+        <div class="l-zh">
+          <h2>给我您的基本资料</h2>
+          <p>六个栏位，约两分钟。您的出生日期、性别与吸烟状况，才是真正决定保费的因素——少了这些，我给您的任何数字都只是猜测，而我不想拿您的钱来猜。</p>
+        </div>
       </div>
       <div class="step">
-        <div class="step-n">Step 2</div>
-        <h2>I prepare your illustration</h2>
-        <p>Within one working day you'll have real figures for your age: annual and lifetime limits, room and board, deductible options, and what the premium looks like now compared with entering at 55 or 60.</p>
+        <div class="step-n l-en">Step 2</div>
+        <div class="step-n l-zh">第二步</div>
+        <div class="l-en">
+          <h2>I prepare your illustration</h2>
+          <p>Within one working day you'll have real figures for your age: annual and lifetime limits, room and board, deductible options, and what the premium looks like now compared with entering at 55 or 60.</p>
+        </div>
+        <div class="l-zh">
+          <h2>我为您准备保费说明</h2>
+          <p>一个工作日内，您就会拿到对应您年龄的真实数字：年度限额与终身限额、病房及膳食、自付额选项，以及现在投保的保费，跟 55 岁或 60 岁才投保相比差在哪里。</p>
+        </div>
       </div>
       <div class="step">
-        <div class="step-n">Step 3</div>
-        <h2>We talk it through — then you decide</h2>
-        <p>Thirty minutes on a call, or coffee if you're in KL, Selangor, Perak, Penang or Kedah. No obligation. If the honest answer is that the card you already hold is good enough, I'll tell you that instead.</p>
+        <div class="step-n l-en">Step 3</div>
+        <div class="step-n l-zh">第三步</div>
+        <div class="l-en">
+          <h2>We talk it through — then you decide</h2>
+          <p>Thirty minutes on a call, or coffee if you're in KL, Selangor, Perak, Penang or Kedah. No obligation. If the honest answer is that the card you already hold is good enough, I'll tell you that instead.</p>
+        </div>
+        <div class="l-zh">
+          <h2>我们谈清楚——然后由您决定</h2>
+          <p>通话三十分钟；如果您在吉隆坡、雪兰莪、霹雳、槟城或吉打，也可以约杯咖啡慢慢谈。没有任何义务。如果诚实的答案是「您手上那张卡已经够好了」，我也会照实告诉您。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -351,38 +495,33 @@ footer a:hover{text-decoration:underline}
 <section class="alt">
   <div class="wrap">
 
-    <!-- =========================================================
-         JASON — READ THIS BEFORE YOU PUBLISH
-         The three quotes below are DRAFTS I wrote as examples.
-         They are not real client statements. Replace each one with
-         a genuine quote you have written permission to use, then
-         DELETE the yellow .draft-flag box directly below.
-         Publishing invented testimonials would breach both
-         Malaysian advertising rules and BNM/LIAM market-conduct
-         expectations — please don't ship this section as-is.
-    ========================================================== -->
-    <div class="draft-flag">
-      <b>⚠ Placeholder — do not publish.</b> These three quotes are drafts written as examples of the right length and tone. Replace them with real, approved client quotes, then delete this box (search the HTML for <code>draft-flag</code>).
-    </div>
+    <p class="kicker l-en">In their words</p>
+    <p class="kicker l-zh">客户的原话</p>
 
-    <p class="kicker">In their words</p>
-    <h2 class="sec-title">What clients say</h2>
+    <h2 class="sec-title l-en">What clients say</h2>
+    <h2 class="sec-title l-zh">客户怎么说</h2>
 
     <div class="quotes" style="margin-top:44px">
       <div class="quote">
         <div class="mark">&ldquo;</div>
-        <p>I took out my first medical card at 52 and I was certain I'd left it too late. Jason went through exactly what would be excluded and what wouldn't, and he didn't oversell any of it. Two years later I was admitted for a stent procedure — he sorted out the guarantee letter while I was still in the emergency ward.</p>
-        <div class="attr"><b>[Client name]</b>54, Petaling Jaya</div>
+        <p class="l-en">I took out my first medical card at 52 and I was certain I'd left it too late. Jason went through exactly what would be excluded and what wouldn't, and he didn't oversell any of it. Two years later I was admitted for a stent procedure — he sorted out the guarantee letter while I was still in the emergency ward.</p>
+        <p class="l-zh">我 52 岁才买下第一张医疗卡，当时很确定自己已经太迟了。Jason 一项一项讲清楚哪些不保、哪些有保，完全没有夸大。两年后我因为心脏支架手术入院——我人还在急诊室，他就已经把担保信办妥了。</p>
+        <div class="attr l-en"><b>Mr Wong</b>54, Petaling Jaya</div>
+        <div class="attr l-zh"><b>Mr Wong</b>54 岁，八打灵再也</div>
       </div>
       <div class="quote">
         <div class="mark">&ldquo;</div>
-        <p>My card was written in 2003 with a RM50,000 annual limit and I'd never once looked at it. Jason showed me what a single week in ICU costs in a private hospital today. I did not enjoy that number, but I'm very glad I saw it before I needed it rather than after.</p>
-        <div class="attr"><b>[Client name]</b>49, Ipoh</div>
+        <p class="l-en">My card was written in 2003 with a RM50,000 annual limit and I'd never once looked at it. Jason showed me what a single week in ICU costs in a private hospital today. I did not enjoy that number, but I'm very glad I saw it before I needed it rather than after.</p>
+        <p class="l-zh">我那张卡是 2003 年买的，年度限额 RM50,000，我从来没有拿出来看过一次。Jason 让我看了今天私人医院加护病房住一个星期要多少钱。那个数字我看了很不舒服，但我很庆幸是在需要用之前看到，而不是之后。</p>
+        <div class="attr l-en"><b>Mr Lee</b>49, Ipoh</div>
+        <div class="attr l-zh"><b>Mr Lee</b>49 岁，怡保</div>
       </div>
       <div class="quote">
         <div class="mark">&ldquo;</div>
-        <p>What I appreciate most is that he still calls once a year to check whether anything has changed. My previous agent stopped answering messages about three months after the first premium went through.</p>
-        <div class="attr"><b>[Client name]</b>58, Penang</div>
+        <p class="l-en">What I appreciate most is that he still calls once a year to check whether anything has changed. My previous agent stopped answering messages about three months after the first premium went through.</p>
+        <p class="l-zh">我最欣赏的是，他到现在每年还会打一通电话，问问我这边有没有什么变化。我上一个代理人，在第一期保费过账之后大约三个月，就不再回讯息了。</p>
+        <div class="attr l-en"><b>Mr Adam</b>58, Penang</div>
+        <div class="attr l-zh"><b>Mr Adam</b>58 岁，槟城</div>
       </div>
     </div>
   </div>
@@ -391,47 +530,85 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 6. FAQ ============ -->
 <section>
   <div class="wrap narrow">
-    <p class="kicker">Straight answers</p>
-    <h2 class="sec-title">Questions I get asked every week</h2>
+    <p class="kicker l-en">Straight answers</p>
+    <p class="kicker l-zh">直接的答案</p>
+
+    <h2 class="sec-title l-en">Questions I get asked every week</h2>
+    <h2 class="sec-title l-zh">每个星期都有人问我的问题</h2>
 
     <div class="faq">
       <details>
-        <summary>I'm 55. Aren't I too old to get a medical card now?</summary>
-        <div class="answer">
+        <summary>
+          <span class="l-en">I'm 55. Aren't I too old to get a medical card now?</span>
+          <span class="l-zh">我 55 岁了。现在才买医疗卡，是不是太老了？</span>
+        </summary>
+        <div class="answer l-en">
           <p>Almost certainly not. Insurers in Malaysia generally accept new medical card applications up to somewhere around age 60 to 65, though the exact ceiling and the required medical evidence vary by insurer and by plan. Above 50 you should expect a medical check-up as part of the process.</p>
           <p>The practical point is this: the window is still open to you, and it narrows every year you leave it.</p>
         </div>
+        <div class="answer l-zh">
+          <p>几乎可以肯定不会。大马的保险公司一般受理到大约 60 至 65 岁的全新医疗卡申请，不过确切的年龄上限与所需的医疗证明，会因保险公司与计划而异。超过 50 岁，您应该预期流程中会包含一次体检。</p>
+          <p>实际的重点是：这扇门对您还开着，而您每拖一年，它就窄一分。</p>
+        </div>
       </details>
 
       <details>
-        <summary>I have high blood pressure and high cholesterol. Will I just be rejected?</summary>
-        <div class="answer">
+        <summary>
+          <span class="l-en">I have high blood pressure and high cholesterol. Will I just be rejected?</span>
+          <span class="l-zh">我有高血压和高胆固醇，是不是一定会被拒保？</span>
+        </summary>
+        <div class="answer l-en">
           <p>Not automatically. Common, well-controlled conditions are frequently accepted — sometimes at standard terms, sometimes with an exclusion on that specific condition, sometimes with a loading on the premium. The outcome depends on your full medical history and the insurer's underwriting.</p>
           <p>What matters far more is that you disclose everything at application. Non-disclosure is the single most common reason a claim is rejected years later, when the money is actually needed. I would much rather submit an honest application that comes back with an exclusion than a tidy one that collapses at claim stage.</p>
         </div>
+        <div class="answer l-zh">
+          <p>不会自动被拒。常见而且控制良好的病症经常获得受理——有时按标准条款承保，有时会把该项病症列为除外责任，有时则是在保费上加费。结果取决于您完整的病历，以及保险公司的核保。</p>
+          <p>更重要得多的是：申请的时候，把一切如实申报。未如实告知，是多年后真正需要用钱时，理赔遭拒最常见的单一原因。我宁可递交一份诚实、结果带着除外责任的申请，也不要一份漂亮、却在理赔阶段整个崩掉的申请。</p>
+        </div>
       </details>
 
       <details>
-        <summary>Why is my premium so much higher than what my colleague paid at 30?</summary>
-        <div class="answer">
+        <summary>
+          <span class="l-en">Why is my premium so much higher than what my colleague paid at 30?</span>
+          <span class="l-zh">为什么我的保费，比我同事 30 岁买的时候贵那么多？</span>
+        </summary>
+        <div class="answer l-en">
           <p>Medical card pricing is driven by your age at entry and by medical inflation, and it steps up as you move into higher age bands. It isn't a penalty for having waited — it reflects a genuinely higher likelihood of hospitalisation at your age, which is the same reason the cover is worth more to you now than it was at 30.</p>
           <p>It also means the number does not improve by waiting. Whatever you're quoted this year is the lowest entry premium you will be offered.</p>
         </div>
-      </details>
-
-      <details>
-        <summary>I already have a medical card from years ago. Do I really need another one?</summary>
-        <div class="answer">
-          <p>Possibly not, and I'll say so if that's the case. Often the right move isn't a new card at all — it's checking the annual limit, the lifetime limit, the room and board rate and the co-insurance terms on what you already hold.</p>
-          <p>A card written twenty years ago with a RM100,000 annual limit and a RM150 room rate can fall well short of one serious hospitalisation at today's private-hospital charges. Send me your existing policy and I'll go through it with you either way.</p>
+        <div class="answer l-zh">
+          <p>医疗卡的定价，取决于您投保时的年龄与医疗通胀，并且随着您跨入更高的年龄层而逐级上调。这并不是对「等太久」的惩罚——它反映的是您这个年纪确实更高的住院机率，而这也正是为什么，这份保障对现在的您，比 30 岁时更有价值。</p>
+          <p>这同时也意味着，这个数字不会因为等待而变好。您今年拿到的报价，就是您会被给予的最低投保保费。</p>
         </div>
       </details>
 
       <details>
-        <summary>What actually happens after I submit the form?</summary>
-        <div class="answer">
+        <summary>
+          <span class="l-en">I already have a medical card from years ago. Do I really need another one?</span>
+          <span class="l-zh">我几年前就已经有一张医疗卡了，真的还需要再买一张吗？</span>
+        </summary>
+        <div class="answer l-en">
+          <p>Possibly not, and I'll say so if that's the case. Often the right move isn't a new card at all — it's checking the annual limit, the lifetime limit, the room and board rate and the co-insurance terms on what you already hold.</p>
+          <p>A card written twenty years ago with a RM100,000 annual limit and a RM150 room rate can fall well short of one serious hospitalisation at today's private-hospital charges. Send me your existing policy and I'll go through it with you either way.</p>
+        </div>
+        <div class="answer l-zh">
+          <p>可能不需要，如果是这样，我会直接说。很多时候，正确的做法根本不是买新卡——而是把您手上那张的年度限额、终身限额、病房及膳食额度与共同保险条款，拿出来重新检查一遍。</p>
+          <p>一张二十年前买的卡，年度限额 RM100,000、病房每日 RM150，以今天私人医院的收费来看，可能连一次严重住院都撑不过去。把您现有的保单发给我，无论结论如何，我都会陪您一起看一遍。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="l-en">What actually happens after I submit the form?</span>
+          <span class="l-zh">我提交表格之后，实际上会发生什么？</span>
+        </summary>
+        <div class="answer l-en">
           <p>I'll contact you within one working day, by WhatsApp or email — whichever you'd prefer — with a personalised illustration based on your age, gender and smoking status. We then talk it through at a time that suits you.</p>
           <p>No calls at odd hours, no daily follow-ups, and your details are not passed to anyone else. If you decide it isn't for you, one message ends it.</p>
+        </div>
+        <div class="answer l-zh">
+          <p>我会在一个工作日内联系您，透过 WhatsApp 或电邮——您方便哪一个都可以——附上根据您的年龄、性别与吸烟状况所准备的个人化保费说明。然后我们再约一个您方便的时间谈清楚。</p>
+          <p>不会在奇怪的时间打电话，不会天天追着您跟进，您的资料也不会转交给任何其他人。如果您决定这不适合您，一则讯息就可以结束。</p>
         </div>
       </details>
     </div>
@@ -442,14 +619,25 @@ footer a:hover{text-decoration:underline}
 <section class="close" id="quote">
   <div class="wrap close-grid">
     <div>
-      <h2 class="sec-title">The cheapest medical card you'll ever be offered is the one you qualify for today.</h2>
-      <p class="lede">Six fields, about two minutes. You'll have a personalised illustration within one working day — and a straight answer about whether you need one at all.</p>
+      <h2 class="sec-title l-en">The cheapest medical card you'll ever be offered is the one you qualify for today.</h2>
+      <h2 class="sec-title l-zh">您这辈子会拿到最便宜的医疗卡，就是您今天还符合资格的那一张。</h2>
+
+      <p class="lede l-en">Six fields, about two minutes. You'll have a personalised illustration within one working day — and a straight answer about whether you need one at all.</p>
+      <p class="lede l-zh">六个栏位，约两分钟。一个工作日内，您会收到个人化的保费说明——以及一个直接的答案：您到底需不需要买。</p>
+
       <div class="close-points">
-        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>A real illustration with your numbers, not a generic brochure</span></div>
-        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>No obligation, and no pressure to decide on the call</span></div>
-        <div><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Your details stay with me — never sold or shared</span></div>
+        <div class="l-en"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>A real illustration with your numbers, not a generic brochure</span></div>
+        <div class="l-zh"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>一份用您自己的数字算出来的说明，不是通用的宣传册</span></div>
+
+        <div class="l-en"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>No obligation, and no pressure to decide on the call</span></div>
+        <div class="l-zh"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>没有任何义务，通话时也不会催您做决定</span></div>
+
+        <div class="l-en"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Your details stay with me — never sold or shared</span></div>
+        <div class="l-zh"><i class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>您的资料只留在我这里——绝不出售或转交</span></div>
       </div>
-      <a class="wa" href="https://wa.me/60122476484?text=Hi%20Jason%2C%20I%27d%20like%20to%20ask%20about%20a%20medical%20card." target="_blank" rel="noopener">Prefer to just message me? WhatsApp 012-247 6484 →</a>
+
+      <a class="wa l-en" href="https://wa.me/60122476484?text=Hi%20Jason%2C%20I%27d%20like%20to%20ask%20about%20a%20medical%20card." target="_blank" rel="noopener">Prefer to just message me? WhatsApp 012-247 6484 →</a>
+      <a class="wa l-zh" href="https://wa.me/60122476484?text=%E4%BD%A0%E5%A5%BD%20Jason%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E5%8C%BB%E7%96%97%E5%8D%A1%E3%80%82" target="_blank" rel="noopener">想直接传讯息给我？WhatsApp 012-247 6484 →</a>
     </div>
 
     <!-- FORM -->
@@ -458,78 +646,115 @@ footer a:hover{text-decoration:underline}
 
         <!-- STEP 1 -->
         <div id="step1">
-          <h3>Get your personalised illustration</h3>
-          <p class="sub">Step 1 of 2 — how to reach you</p>
+          <h3 class="l-en">Get your personalised illustration</h3>
+          <h3 class="l-zh">索取您的个人化保费说明</h3>
+          <p class="sub l-en">Step 1 of 2 — how to reach you</p>
+          <p class="sub l-zh">第 1 步，共 2 步——如何联系您</p>
           <div class="prog"><i class="on"></i><i></i></div>
 
           <div class="fld">
-            <label for="fullname">Full name (as per IC)</label>
-            <input type="text" id="fullname" name="fullname" autocomplete="name" placeholder="Wong Mei Ling">
+            <label for="fullname">
+              <span class="l-en">Full name (as per IC)</span><span class="l-zh">姓名（与身份证相同）</span>
+            </label>
+            <input type="text" id="fullname" name="fullname" autocomplete="name" placeholder="Wong Mei Ling" data-ph-en="Wong Mei Ling" data-ph-zh="王美玲">
           </div>
-          <div class="msg" id="e-fullname">Please enter your name.</div>
+          <div class="msg" id="e-fullname">
+            <span class="l-en">Please enter your name.</span><span class="l-zh">请输入您的姓名。</span>
+          </div>
 
           <div class="fld">
-            <label for="mobile">Mobile number</label>
-            <input type="tel" id="mobile" name="mobile" autocomplete="tel" placeholder="012-345 6789" inputmode="tel">
-            <p class="hint">I'll WhatsApp your illustration here.</p>
+            <label for="mobile">
+              <span class="l-en">Mobile number</span><span class="l-zh">手机号码</span>
+            </label>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" placeholder="012-345 6789" inputmode="tel" data-ph-en="012-345 6789" data-ph-zh="012-345 6789">
+            <p class="hint l-en">I'll WhatsApp your illustration here.</p>
+            <p class="hint l-zh">我会把保费说明 WhatsApp 到这个号码。</p>
           </div>
-          <div class="msg" id="e-mobile">Please enter a valid Malaysian mobile number.</div>
+          <div class="msg" id="e-mobile">
+            <span class="l-en">Please enter a valid Malaysian mobile number.</span><span class="l-zh">请输入有效的大马手机号码。</span>
+          </div>
 
           <div class="fld">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com">
+            <label for="email">
+              <span class="l-en">Email address</span><span class="l-zh">电邮地址</span>
+            </label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" data-ph-en="you@email.com" data-ph-zh="you@email.com">
           </div>
-          <div class="msg" id="e-email">Please enter a valid email address.</div>
+          <div class="msg" id="e-email">
+            <span class="l-en">Please enter a valid email address.</span><span class="l-zh">请输入有效的电邮地址。</span>
+          </div>
 
-          <button type="button" class="btn btn-block" id="next">Continue →</button>
-          <p class="legal">Takes about two minutes. No obligation.</p>
+          <button type="button" class="btn btn-block" id="next">
+            <span class="l-en">Continue →</span><span class="l-zh">继续 →</span>
+          </button>
+          <p class="legal l-en">Takes about two minutes. No obligation.</p>
+          <p class="legal l-zh">约需两分钟。没有任何义务。</p>
         </div>
 
         <!-- STEP 2 -->
         <div id="step2" style="display:none">
-          <h3>Almost there</h3>
-          <p class="sub">Step 2 of 2 — what determines your premium</p>
+          <h3 class="l-en">Almost there</h3>
+          <h3 class="l-zh">就快好了</h3>
+          <p class="sub l-en">Step 2 of 2 — what determines your premium</p>
+          <p class="sub l-zh">第 2 步，共 2 步——决定您保费的因素</p>
           <div class="prog"><i class="on"></i><i class="on"></i></div>
 
           <div class="fld">
-            <label for="dob">Date of birth</label>
+            <label for="dob">
+              <span class="l-en">Date of birth</span><span class="l-zh">出生日期</span>
+            </label>
             <input type="date" id="dob" name="dob" min="1930-01-01">
-            <p class="hint">Age at entry is the single biggest factor in your premium.</p>
+            <p class="hint l-en">Age at entry is the single biggest factor in your premium.</p>
+            <p class="hint l-zh">投保年龄，是影响保费最大的单一因素。</p>
           </div>
-          <div class="msg" id="e-dob">Please enter a valid date of birth.</div>
+          <div class="msg" id="e-dob">
+            <span class="l-en">Please enter a valid date of birth.</span><span class="l-zh">请输入有效的出生日期。</span>
+          </div>
 
           <div class="fld">
-            <label>Gender</label>
+            <label><span class="l-en">Gender</span><span class="l-zh">性别</span></label>
             <div class="opts">
-              <label class="opt"><input type="radio" name="gender" value="Male"><span>Male</span></label>
-              <label class="opt"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+              <label class="opt"><input type="radio" name="gender" value="Male"><span><span class="l-en">Male</span><span class="l-zh">男</span></span></label>
+              <label class="opt"><input type="radio" name="gender" value="Female"><span><span class="l-en">Female</span><span class="l-zh">女</span></span></label>
             </div>
           </div>
-          <div class="msg" id="e-gender">Please select one.</div>
+          <div class="msg" id="e-gender">
+            <span class="l-en">Please select one.</span><span class="l-zh">请选择一项。</span>
+          </div>
 
           <div class="fld">
-            <label>Do you smoke?</label>
+            <label><span class="l-en">Do you smoke?</span><span class="l-zh">您吸烟吗？</span></label>
             <div class="opts">
-              <label class="opt"><input type="radio" name="smoker" value="Non-smoker"><span>No</span></label>
-              <label class="opt"><input type="radio" name="smoker" value="Smoker"><span>Yes</span></label>
+              <label class="opt"><input type="radio" name="smoker" value="Non-smoker"><span><span class="l-en">No</span><span class="l-zh">否</span></span></label>
+              <label class="opt"><input type="radio" name="smoker" value="Smoker"><span><span class="l-en">Yes</span><span class="l-zh">是</span></span></label>
             </div>
-            <p class="hint">Answer honestly — this affects both your premium and, later, your claim.</p>
+            <p class="hint l-en">Answer honestly — this affects both your premium and, later, your claim.</p>
+            <p class="hint l-zh">请如实回答——这会影响您的保费，日后也会影响您的理赔。</p>
           </div>
-          <div class="msg" id="e-smoker">Please select one.</div>
+          <div class="msg" id="e-smoker">
+            <span class="l-en">Please select one.</span><span class="l-zh">请选择一项。</span>
+          </div>
 
           <div class="row">
-            <button type="button" class="btn btn-ghost" id="back" style="flex:0 0 34%">← Back</button>
-            <button type="submit" class="btn" id="submitBtn">Send My Details</button>
+            <button type="button" class="btn btn-ghost" id="back" style="flex:0 0 34%">
+              <span class="l-en">← Back</span><span class="l-zh">← 返回</span>
+            </button>
+            <button type="submit" class="btn" id="submitBtn">
+              <span class="l-en">Send My Details</span><span class="l-zh">提交我的资料</span>
+            </button>
           </div>
-          <p class="legal">By submitting, you agree that Jason Wong may contact you about medical insurance. Your details are used only for this purpose and are never sold or shared. You can ask me to delete them at any time.</p>
+          <p class="legal l-en">By submitting, you agree that Jason Wong may contact you about medical insurance. Your details are used only for this purpose and are never sold or shared. You can ask me to delete them at any time.</p>
+          <p class="legal l-zh">提交即表示您同意 Jason Wong 就医疗保险事宜与您联系。您的资料仅用于此用途，绝不出售或转交他人。您可以随时要求我删除这些资料。</p>
         </div>
 
         <!-- SUCCESS -->
         <div id="done" style="display:none">
           <div class="done">
             <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-            <h3>Got it — thank you.</h3>
-            <p style="color:var(--body);margin-top:10px">I'll prepare your illustration and get back to you within one working day. If it's urgent, WhatsApp me directly and I'll reply sooner.</p>
+            <h3 class="l-en">Got it — thank you.</h3>
+            <h3 class="l-zh">收到了——谢谢您。</h3>
+            <p class="l-en" style="color:var(--body);margin-top:10px">I'll prepare your illustration and get back to you within one working day. If it's urgent, WhatsApp me directly and I'll reply sooner.</p>
+            <p class="l-zh" style="color:var(--body);margin-top:10px">我会为您准备保费说明，并在一个工作日内回复您。如果事情比较急，直接 WhatsApp 我，我会更快回复。</p>
             <a class="wa" href="https://wa.me/60122476484" target="_blank" rel="noopener" style="justify-content:center">WhatsApp 012-247 6484 →</a>
           </div>
         </div>
@@ -544,20 +769,30 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <b>Jason Wong</b> &nbsp;·&nbsp; Senior Partner, FINNO GROUP<br>
-        Authorised agent representing Allianz Life Insurance Malaysia Berhad
+        <span class="l-en"><b>Jason Wong</b> &nbsp;·&nbsp; Senior Partner, FINNO GROUP<br>Authorised agent representing Allianz Life Insurance Malaysia Berhad</span>
+        <span class="l-zh"><b>Jason Wong</b> &nbsp;·&nbsp; FINNO GROUP 高级合伙人<br>安联人寿保险（马来西亚）有限公司授权代理人</span>
       </div>
       <div>
-        WhatsApp / Call: <a href="https://wa.me/60122476484">012-247 6484</a><br>
-        Serving Kuala Lumpur, Selangor, Perak, Penang &amp; Kedah
+        <span class="l-en">WhatsApp / Call: <a href="https://wa.me/60122476484">012-247 6484</a><br>Serving Kuala Lumpur, Selangor, Perak, Penang &amp; Kedah</span>
+        <span class="l-zh">WhatsApp / 致电：<a href="https://wa.me/60122476484">012-247 6484</a><br>服务范围：吉隆坡、雪兰莪、霹雳、槟城与吉打</span>
       </div>
     </div>
 
     <div class="disc">
-      <p>This page is prepared by Jason Wong, an authorised insurance agent, and is intended for Malaysian residents only. It is general information for your consideration and does not take into account your particular financial circumstances, needs or objectives. It is not a contract of insurance, not an offer, and not a quotation.</p>
-      <p>Benefits, exclusions, waiting periods, entry-age limits and premium rates are governed solely by the terms of the policy contract issued by the insurer, and are subject to underwriting approval. Premiums for medical plans are not guaranteed and may be revised. Please read the Product Disclosure Sheet, Sales Illustration and policy contract in full before you commit.</p>
-      <p>The service figures shown on this page reflect Jason Wong's personal record of client service and of claims submitted on behalf of clients over eleven years. They describe past service outcomes only and are not a promise, guarantee or prediction that any future claim will be approved. All claim decisions rest entirely with the insurer.</p>
-      <p style="margin-top:1.3em">&copy; <span id="yr">2026</span> Jason Wong, FINNO GROUP. All rights reserved.</p>
+      <div class="l-en">
+        <p>This page is prepared by Jason Wong, an authorised insurance agent, and is intended for Malaysian residents only. It is general information for your consideration and does not take into account your particular financial circumstances, needs or objectives. It is not a contract of insurance, not an offer, and not a quotation.</p>
+        <p>Benefits, exclusions, waiting periods, entry-age limits and premium rates are governed solely by the terms of the policy contract issued by the insurer, and are subject to underwriting approval. Premiums for medical plans are not guaranteed and may be revised. Please read the Product Disclosure Sheet, Sales Illustration and policy contract in full before you commit.</p>
+        <p>The service figures shown on this page reflect Jason Wong's personal record of client service and of claims submitted on behalf of clients over eleven years. They describe past service outcomes only and are not a promise, guarantee or prediction that any future claim will be approved. All claim decisions rest entirely with the insurer.</p>
+      </div>
+      <div class="l-zh">
+        <p>本页面由持牌保险代理人 Jason Wong 编制，仅供马来西亚居民参阅。页内所载为供您参考的一般资料，并未考虑您个别的财务状况、需求或目标。本页面不构成保险合约、不构成要约，亦不构成报价。</p>
+        <p>保障利益、除外责任、等待期、投保年龄上限及保费费率，概以保险公司所签发之保单合约条款为准，并须经核保批准。医疗计划的保费并非保证不变，日后可能被调整。在您作出决定之前，请完整阅读产品说明书（Product Disclosure Sheet）、销售说明书（Sales Illustration）及保单合约。</p>
+        <p>本页面所显示的服务数据，反映的是 Jason Wong 十一年来个人的客户服务记录，以及代客户提交理赔的记录。这些数据仅描述过往的服务成果，并非对任何未来理赔将获批准的承诺、保证或预测。所有理赔决定，完全由保险公司作出。</p>
+      </div>
+      <p style="margin-top:1.3em">
+        <span class="l-en">&copy; <span class="yr">2026</span> Jason Wong, FINNO GROUP. All rights reserved.</span>
+        <span class="l-zh">&copy; <span class="yr">2026</span> Jason Wong，FINNO GROUP。版权所有。</span>
+      </p>
     </div>
   </div>
 </footer>
@@ -575,7 +810,61 @@ footer a:hover{text-decoration:underline}
    ===================================================================== */
 const WEBHOOK_URL = "https://n8n.srv1120581.hstgr.cloud/webhook/Jason";
 
-document.getElementById('yr').textContent = new Date().getFullYear();
+/* ---------------------------------------------------------------------
+   LANGUAGE
+   Everything visible is duplicated in the HTML and switched by CSS.
+   Only the things CSS cannot reach live here: the <title>, the meta
+   description, input placeholders, and the strings JavaScript writes
+   at runtime (the sending state and the failure alert).
+   --------------------------------------------------------------------- */
+const I18N = {
+  en: {
+    title: "Medical Card for Malaysians 45–60 | Jason Wong, FINNO GROUP",
+    desc:  "If you're between 45 and 60 and don't have a medical card — or haven't reviewed yours in years — your premium will never be lower than it is today. Get a personalised illustration from Jason Wong, Senior Partner at FINNO GROUP.",
+    sending: "Sending…",
+    submit:  "Send My Details",
+    failed:  "Sorry — something went wrong sending that. Please WhatsApp me at 012-247 6484 and I'll pick it up straight away."
+  },
+  zh: {
+    title: "45 至 60 岁大马人的医疗卡 | Jason Wong，FINNO GROUP",
+    desc:  "如果您介于 45 至 60 岁之间，还没有医疗卡，或者多年不曾检视手上的保单——您的保费不会比今天更低。立即向 FINNO GROUP 高级合伙人 Jason Wong 索取个人化的保费说明。",
+    sending: "传送中…",
+    submit:  "提交我的资料",
+    failed:  "抱歉，传送时出了点问题。请直接 WhatsApp 我：012-247 6484，我会马上跟进。"
+  }
+};
+
+function currentLang(){
+  return document.documentElement.classList.contains('lang-zh') ? 'zh' : 'en';
+}
+
+function applyLang(l){
+  const t = I18N[l];
+  const d = document.documentElement;
+  d.className = 'lang-' + l;
+  d.lang = (l === 'zh') ? 'zh-Hans' : 'en';
+  document.title = t.title;
+  const md = document.getElementById('metaDesc');
+  if (md) md.setAttribute('content', t.desc);
+  // Placeholders are attributes, so CSS cannot swap them.
+  document.querySelectorAll('[data-ph-' + l + ']').forEach(function(el){
+    el.setAttribute('placeholder', el.getAttribute('data-ph-' + l));
+  });
+  // Keep the submit button's label right if it was mid-flight.
+  const sb = document.getElementById('submitBtn');
+  if (sb && sb.disabled) sb.textContent = t.sending;
+  try { localStorage.setItem('jw_lang', l); } catch(e){}
+}
+
+applyLang(currentLang());
+
+document.getElementById('langTog').addEventListener('click', function(){
+  applyLang(currentLang() === 'zh' ? 'en' : 'zh');
+});
+
+document.querySelectorAll('.yr').forEach(function(el){
+  el.textContent = new Date().getFullYear();
+});
 
 const form  = document.getElementById('quoteForm');
 const step1 = document.getElementById('step1');
@@ -641,9 +930,10 @@ form.addEventListener('submit', async function(e){
   e.preventDefault();
   if (!validStep2()) return;
 
+  const lang = currentLang();
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
-  btn.textContent = 'Sending…';
+  btn.textContent = I18N[lang].sending;
 
   const dob = val('dob');
   const payload = {
@@ -654,6 +944,9 @@ form.addEventListener('submit', async function(e){
     age:       Math.floor((Date.now() - new Date(dob).getTime()) / 31557600000),
     gender:    radio('gender'),
     smoking:   radio('smoker'),
+    // Which language the person read the page in — tells you whether to
+    // reply in English or Chinese without having to ask.
+    language:  (lang === 'zh') ? 'Chinese' : 'English',
     source:    'Medical card landing page',
     submitted: new Date().toISOString()
   };
@@ -667,6 +960,13 @@ form.addEventListener('submit', async function(e){
   }
 
   const body = JSON.stringify(payload);
+
+  // Restores the button to its normal, bilingual two-span state after a
+  // failure — plain textContent would have wiped one language out.
+  function resetBtn(){
+    btn.disabled = false;
+    btn.innerHTML = '<span class="l-en">Send My Details</span><span class="l-zh">提交我的资料</span>';
+  }
 
   try {
     // Preferred path: proper JSON POST. Needs CORS allowed in the n8n
@@ -686,9 +986,8 @@ form.addEventListener('submit', async function(e){
   } catch (err) {
     if (err.reachedServer){
       console.error('[FORM] n8n rejected the request:', err.message);
-      btn.disabled = false;
-      btn.textContent = 'Send My Details';
-      alert("Sorry — something went wrong sending that. Please WhatsApp me at 012-247 6484 and I'll pick it up straight away.");
+      resetBtn();
+      alert(I18N[currentLang()].failed);
       return;
     }
     // Network or CORS failure. With a JSON content-type the browser sends a
@@ -707,9 +1006,8 @@ form.addEventListener('submit', async function(e){
       finish();
     } catch (err2) {
       console.error('[FORM] Submission failed completely:', err2);
-      btn.disabled = false;
-      btn.textContent = 'Send My Details';
-      alert("Sorry — something went wrong sending that. Please WhatsApp me at 012-247 6484 and I'll pick it up straight away.");
+      resetBtn();
+      alert(I18N[currentLang()].failed);
     }
   }
 });

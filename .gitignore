@@ -1,0 +1,9 @@
+# macOS Finder metadata — created automatically, never belongs in the repo.
+.DS_Store
+._*
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+Thumbs.db
