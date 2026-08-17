@@ -6,6 +6,11 @@
 <title>Medical Card for Malaysians 45–60 | Jason Wong, FINNO GROUP</title>
 <meta name="description" id="metaDesc" content="If you're between 45 and 60 and don't have a medical card — or haven't reviewed yours in years — your premium will never be lower than it is today. Get a personalised illustration from Jason Wong, Senior Partner at FINNO GROUP.">
 
+<!-- Headline font, self-hosted so there is no third-party request on the
+     critical path. crossorigin is required even same-origin: fonts are
+     always fetched in CORS mode, and without it the preload is wasted. -->
+<link rel="preload" href="/fonts/playfair-display-latin-700-900.woff2" as="font" type="font/woff2" crossorigin>
+
 <!-- =====================================================================
      LANGUAGE — runs before the page paints, so there is no flash of
      English before switching to Chinese. Order of preference:
@@ -32,6 +37,19 @@
 </script>
 
 <style>
+/* Playfair Display — one variable file covering weights 700–900.
+   The unicode-range is the Latin subset only, which means a Chinese
+   headline never even requests this file; it goes straight to the CJK
+   stack instead. font-display:swap paints the fallback immediately, so
+   text is never invisible while the font loads. */
+@font-face{
+  font-family:'Playfair Display';
+  font-style:normal;
+  font-weight:700 900;
+  font-display:swap;
+  src:url('/fonts/playfair-display-latin-700-900.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 :root{
   --navy:#062B4E;
   --navy-800:#0A3A66;
@@ -51,6 +69,12 @@
      so without these the browser substitutes something arbitrary. */
   --serif-zh:'Songti SC','STSong','SimSun','Noto Serif SC','Source Han Serif SC',var(--serif);
   --sans-zh:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',var(--sans);
+  /* Display face for the big headlines. Falls back to the body serif if
+     the woff2 fails to load, so the page never loses its character. */
+  --display:'Playfair Display',var(--serif);
+  /* Chinese headlines want a heavy sans, not a serif — bold CJK sans is
+     what actually reads as emphatic at large sizes. */
+  --display-zh:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',var(--sans);
   --nav-h:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,6 +97,9 @@ html.lang-zh .l-en{display:none}
 html.lang-zh body{font-family:var(--sans-zh);line-height:1.8}
 html.lang-zh h1,html.lang-zh h2,html.lang-zh h3,html.lang-zh .sec-title,
 html.lang-zh summary,html.lang-zh .card h3,html.lang-zh .trust-num{font-family:var(--serif-zh);letter-spacing:0}
+/* Must come after the rule above so it wins: the two big headline levels
+   switch to heavy CJK sans, while the smaller headings stay serif. */
+html.lang-zh h1,html.lang-zh .sec-title{font-family:var(--display-zh);font-weight:700;letter-spacing:0;line-height:1.28}
 html.lang-zh .quote .mark{font-family:var(--serif)}
 html.lang-zh .kicker,html.lang-zh .eyebrow,html.lang-zh .step-n{letter-spacing:.05em}
 /* ch units are calibrated to the "0" glyph, so a CJK line fits far fewer
@@ -84,9 +111,9 @@ html.lang-zh .answer{max-width:88ch}
 html.lang-zh .close .lede{max-width:70ch}
 
 h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-0.015em}
-h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.1;letter-spacing:-0.025em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.9vw,3.6rem);line-height:1.04;letter-spacing:-0.028em}
 h2{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,2rem)}
-.sec-title{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-0.022em}
+.sec-title{font-family:var(--display);font-weight:800;font-size:clamp(1.85rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-0.024em}
 p{margin-top:.7em}
 section{padding:clamp(64px,8vw,104px) 0}
 .alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
