@@ -121,9 +121,16 @@ section{padding:clamp(64px,8vw,104px) 0}
 /* ---------- NAV ---------- */
 nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);height:var(--nav-h);display:flex;align-items:center}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+/* FINNO is a plain wordmark, so it's set in type rather than shipped as an
+   image: crisp at any zoom, no extra request, and it recolours with the
+   theme. Wide tracking and heavy weight are what make a word read as a
+   mark rather than as running text. */
+.logo-mark{font-family:var(--sans);font-size:1.34rem;font-weight:800;letter-spacing:.07em;color:var(--navy);line-height:1;flex:0 0 auto;white-space:nowrap}
+.logo-mark+.logo-text{padding-left:13px;border-left:1px solid var(--line)}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
 .logo b{font-family:var(--serif);font-size:1.16rem;color:var(--navy);letter-spacing:.01em;font-weight:600}
-.logo span{font-size:.665rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.logo-text>span{font-size:.665rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:10px}
 .lang-tog{background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:9px 15px;font-family:var(--sans);font-size:.875rem;font-weight:600;color:var(--navy);cursor:pointer;line-height:1.2;white-space:nowrap;transition:border-color .15s ease,background .15s ease}
 .lang-tog:hover{background:var(--bg-alt);border-color:var(--blue)}
@@ -189,6 +196,10 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-
 /* ---------- STEPS ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,44px);margin-top:54px}
 .step{position:relative;padding-top:24px;border-top:3px solid var(--blue)}
+/* Matches .usp-ico deliberately — the two icon sets should read as one
+   family, not as two different decisions. */
+.step-ico{width:52px;height:52px;border-radius:12px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;color:var(--navy);margin-bottom:18px}
+.step-ico svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .step-n{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:11px}
 .step h2{font-size:1.2rem;letter-spacing:-.01em}
 .step p{font-size:.965rem}
@@ -276,7 +287,12 @@ footer a:hover{text-decoration:underline}
 @media(max-width:600px){
   body{font-size:16px}
   .wrap{padding:0 20px}
-  .logo span{display:none}
+  /* Nav gets tight on a phone: drop the role line, shrink the mark, and
+     keep the name. The hero right below restates who he is anyway. */
+  .logo-mark{font-size:1.1rem;letter-spacing:.05em}
+  .logo-mark+.logo-text{padding-left:9px}
+  .logo-text>span{display:none}
+  .logo b{font-size:1rem}
   .btn-lg{width:100%;text-align:center}
   .usp{grid-template-columns:1fr;gap:16px}
   .row{flex-direction:column}
@@ -293,8 +309,12 @@ footer a:hover{text-decoration:underline}
 <nav>
   <div class="wrap nav-in">
     <a class="logo" href="#top">
-      <b>Jason Wong</b>
-      <span>FINNO Group</span>
+      <span class="logo-mark">FINNO</span>
+      <span class="logo-text">
+        <b>Jason Wong</b>
+        <span class="l-en">Senior Partner</span>
+        <span class="l-zh">高级合伙人</span>
+      </span>
     </a>
     <div class="nav-right">
       <!-- The toggle shows the language you would switch TO, so under
@@ -479,6 +499,10 @@ footer a:hover{text-decoration:underline}
 
     <div class="steps">
       <div class="step">
+        <!-- A form being filled in. Icons are decorative here: the heading
+             beside each one already says the same thing, so they're hidden
+             from screen readers rather than announced twice. -->
+        <div class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5a1 1 0 0 1 1 1v1h-7V4a1 1 0 0 1 1-1z"/><path d="M8.5 5h-2a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 5h-2"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></div>
         <div class="step-n l-en">Step 1</div>
         <div class="step-n l-zh">第一步</div>
         <div class="l-en">
@@ -491,6 +515,8 @@ footer a:hover{text-decoration:underline}
         </div>
       </div>
       <div class="step">
+        <!-- A document with figures in it — the illustration itself. -->
+        <div class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M13.5 3v5.5H19"/><path d="M9 17.5v-3.5M12 17.5v-6M15 17.5v-2.5"/></svg></div>
         <div class="step-n l-en">Step 2</div>
         <div class="step-n l-zh">第二步</div>
         <div class="l-en">
@@ -503,6 +529,8 @@ footer a:hover{text-decoration:underline}
         </div>
       </div>
       <div class="step">
+        <!-- Two speech bubbles: a conversation, not a sales call. -->
+        <div class="step-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 13.5a1.5 1.5 0 0 1-1.5 1.5H8l-3 2.5V6.5A1.5 1.5 0 0 1 6.5 5H14a1.5 1.5 0 0 1 1.5 1.5z"/><path d="M18 9h.5A1.5 1.5 0 0 1 20 10.5v9l-2.5-2h-4A1.5 1.5 0 0 1 12 16v-1"/></svg></div>
         <div class="step-n l-en">Step 3</div>
         <div class="step-n l-zh">第三步</div>
         <div class="l-en">
